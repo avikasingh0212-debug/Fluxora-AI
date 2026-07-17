@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluxora AI Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-brand-badge">🧠</div>
+      <div>
+        <h1>Fluxora AI</h1>
+        <div class="login-small">Secure analysis workspace</div>
+      </div>
+    </div>
+    <p>Sign in to unlock your analytics dashboard.</p>
+
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <div class="login-input-wrap">
+        <input id="email" name="email" type="email" placeholder="you@example.com" />
+      </div>
+
+      <label for="password">Password</label>
+      <div class="login-input-wrap">
+        <input id="password" name="password" type="password" placeholder="Enter password" />
+      </div>
+
+      <button type="submit" id="loginBtn">Log in</button>
+    </form>
+    <div class="login-hint" id="msg">Use demo@fluxora.com / demo123 or admin@fluxora.com / admin123.</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
