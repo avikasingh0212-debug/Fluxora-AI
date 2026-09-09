@@ -19,7 +19,9 @@
   }
 
   function updateActiveState(navItems) {
-    const routeKey = getRouteKey();
+    const routeKey =
+    window.FluxoraWorkspaceManager?.getState()?.activeWorkspace ||
+    getRouteKey();
     navItems.forEach((item) => {
       const itemKey = item.getAttribute('data-route');
       item.classList.toggle('active', itemKey === routeKey);
@@ -60,13 +62,20 @@
     });
 
     navItems.forEach((item) => {
-      item.addEventListener('click', (event) => {
-        const href = item.getAttribute('href');
-        if (!href || href === '#') return;
-        if (window.location.pathname.endsWith(href)) return;
+        item.addEventListener("click", (event) => {
         event.preventDefault();
-        window.location.assign(href);
-      });
+
+        const route = item.dataset.route;
+        if (!route) return;
+
+            window.FluxoraWorkspaceManager.switchWorkspace(route);
+
+            updateActiveState(navItems);
+
+            if (window.innerWidth <= 860) {
+             applyCollapsed(sidebar, overlay, true);
+            }
+        });
     });
 
     if (overlay) {
